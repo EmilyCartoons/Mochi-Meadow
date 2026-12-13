@@ -22,7 +22,7 @@ All five modes are open from the start — pick any mode. Each mode is its own L
 
 | Mode | PASS goals (Levels 1–10) | Feel |
 | --- | --- | --- |
-| Chill | 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192 | Learning mode, no pressure: gentler PASS goal, a friendly ring when you pause, a basket that refills itself, and help never costs a star. |
+| Chill | 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192 | Learning mode, no pressure: gentler PASS goal, a friendly ring when you pause, the fullest basket, topped up at the start of each picnic, and help never costs a star. |
 | Easy | 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192 | Gentler PASS goal, a generous basket, and plenty of hint trails. One help still earns three stars. |
 | Medium | 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192 | Gentler PASS goal — clearing the whole blanket is the real puzzle. A few helpers and hint trails each picnic. |
 | Hard | 12 · 18 · 24 · 36 · 48 · 72 · 96 · 144 · 192 · 288 | Full PASS goal, fewer helpers, scarce hint trails, and three stars need a truly clean clear. |
@@ -36,7 +36,7 @@ Tokens live in your basket and help you get unstuck:
 - **Slide** moves one mochi one square into an empty neighbor.
 - **Split** divides an even mochi into two equal halves, side by side (6 → 3 + 3).
 
-Milestones earn a golden-acorn bonus token that flies into your basket for later.
+Your basket only holds tokens you have earned: each picnic starts with your mode's allowance (Chill starts with the fullest basket, topped up each picnic; Expert starts empty), unused tokens carry over, and milestones earn a golden-acorn bonus token that flies into your basket for later. The number in the corner of each basket button is exactly how many you have — every use counts it down, and at zero the button stops working until you earn another.
 
 ## Endless
 
