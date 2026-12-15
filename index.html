@@ -381,6 +381,57 @@ div:has(>[role="status"][aria-label="Loading game"])>img{inset:16px!important;wi
   main>section.parchment-panel{padding:12px!important}
   main>section.parchment-panel img{max-width:5.5rem}
 }
+
+/* ===== Phone buttons + text (Dec 15): readable words, real tap targets =====
+   Labels were shrinking to 8.5-12px to fit 4-6 signs across; instead the
+   signs wrap to 3 across and every word stays >=14px. */
+@media (max-width:640px) and (orientation:portrait){
+  main{padding-inline:12px}
+  main>section.parchment-panel{padding:14px!important}
+  main>section.parchment-panel h1{font-size:clamp(30px,9vw,38px);line-height:1.05}
+  main>section.parchment-panel p{font-size:16px;line-height:1.35}
+  main button{font-size:15px}
+  main>button.wood-sign,main button.wood-sign{min-height:64px;padding:12px 14px}
+  main button.wood-sign .text-sm{font-size:14px;line-height:1.3}
+  main>div:has(>div>button[data-mm-aria="How to play"]) button{min-height:56px;font-size:16px;padding:10px 8px}
+  /* Mode cards: name/description were 12px/11px */
+  section[data-mm-aria="Mode"] [role="group"]>button{min-height:172px;padding:14px 8px 12px}
+  section[data-mm-aria="Mode"] [role="group"]>button>img{width:38px;height:38px}
+  section[data-mm-aria="Mode"] [role="group"]>button .text-xs{font-size:15px;line-height:1.2}
+  section[data-mm-aria="Mode"] [role="group"]>button span{font-size:14px;line-height:1.3}
+  /* Level cards + basket patches + records: no 11-13px body text */
+  main>div:has(>button:disabled)>button{min-height:208px;padding:16px 12px}
+  main .text-xs,main .text-\[11px\],main .text-\[12px\],main .text-\[13px\]{font-size:14px!important;line-height:1.3}
+  main .text-sm{font-size:15px;line-height:1.35}
+  section[data-mm-aria="Your helper basket"] .stitched-patch{min-height:64px;padding:12px 8px}
+  /* Play screen text: status/star/twist lines were 11-12px */
+  .status-sign{padding:8px 12px!important}
+  .status-sign p{font-size:14px!important;line-height:1.35}
+  .stitched-tag{font-size:14px;line-height:1.3;padding:6px 10px}
+  .pass-sign-word{font-size:20px}
+  .banner-text{font-size:15px!important;line-height:1.35}
+  /* Basket tokens: full-size words, taller buttons */
+  .labeled-btn:not(.labeled-btn-compact){min-height:78px;padding:8px 4px}
+  .labeled-btn:not(.labeled-btn-compact)>span{font-size:15px!important;line-height:1.15}
+  .labeled-btn:not(.labeled-btn-compact)>img{width:34px;height:34px}
+  /* Menu signs: 3 across x 2 rows instead of 4-6 cramped across */
+  .signs-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  .signs-row>button{min-height:60px;padding:7px 6px}
+  .signs-row>button>span{font-size:14px!important;line-height:1.15;white-space:normal;overflow-wrap:break-word}
+  .signs-row>button>img{width:24px;height:24px}
+  html.mm-large .signs-row>button>span{font-size:16px!important}
+  html.mm-large .labeled-btn:not(.labeled-btn-compact)>span{font-size:17px!important}
+  /* Language/settings signs: readable, 48px tall, clear of title text */
+  .mm-sign{min-height:48px;font-size:14px;padding:10px 12px}
+  .mm-panel{width:min(340px,calc(100vw - 16px))}
+  .mm-set-row,.mm-lang-opt{font-size:16px;min-height:52px}
+  .credits-line{font-size:14px;line-height:1.35}
+}
+@media (max-width:380px) and (orientation:portrait){
+  .labeled-btn>span{font-size:14px!important}
+  .labeled-btn-compact{min-height:60px}
+  section[data-mm-aria="Mode"] [role="group"]>button{min-height:178px}
+}
 </style>
 </head>
   <body>
