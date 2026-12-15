@@ -1533,5 +1533,35 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 </script>
+<script id="mm-goatcounter">
+(function(){"use strict";
+// GoatCounter analytics: anonymous event counts only, same account as Popcat/Laser.
+// Image ping, no cookies, no personal data. Skipped on file:// and automated browsers.
+function track(name){try{if(location.protocol!=="https:"&&location.protocol!=="http:")return;if(navigator.webdriver)return;var i=new Image();i.src="https://emilycartoons.goatcounter.com/count?p="+encodeURIComponent(name)+"&e=true&rnd="+Date.now();}catch(e){}}
+function words(en){var out=[en];try{if(typeof MM_T!=="undefined"&&MM_T[en])out=out.concat(MM_T[en].split("|"));}catch(e){}return out.filter(Boolean);}
+function has(text,en){text=(text||"").toLowerCase();return words(en).some(function(w){return w&&text.indexOf(w.toLowerCase())>=0;});}
+function mode(){try{var save=localStorage.getItem("mochi-meadow-save-v1")||"";var m=save.match(/chill|easy|medium|hard|expert/i);if(m)return m[0].toLowerCase();}catch(e){}return "unknown";}
+var LANGS={English:"en","Español":"es","Français":"fr",Deutsch:"de",Italiano:"it","Português":"pt",Nederlands:"nl","日本語":"ja","简体中文":"zh","한국어":"ko","हिन्दी":"hi","العربية":"ar","Русский":"ru",Polski:"pl","Türkçe":"tr","Tiếng Việt":"vi","ไทย":"th","Bahasa Indonesia":"id"};
+document.addEventListener("click",function(ev){
+ try{
+  var el=ev.target&&ev.target.closest?ev.target.closest("button,a,[role=button]"):null;if(!el)return;
+  var text=(el.textContent||"").trim();
+  for(var name in LANGS){if(text===name||text.indexOf(name)>=0&&text.length<40){track("mochi-lang-"+LANGS[name]);return;}}
+  if(has(text,"Share card")||has(text,"Share")){track("mochi-share");return;}
+  if(has(text,"Daily picnic")){track("mochi-daily");track("mochi-play-"+mode());return;}
+  if(has(text,"Play")||has(text,"Next level")||has(text,"Replay")){track("mochi-play-"+mode());return;}
+ }catch(e){}
+},true);
+var lastComplete=0;
+try{
+ new MutationObserver(function(){
+  try{
+   var t=document.body?document.body.textContent||"":"";
+   if(/complete!|completed!/i.test(t)&&Date.now()-lastComplete>8000){lastComplete=Date.now();track("mochi-level-complete-"+mode());}
+  }catch(e){}
+ }).observe(document.documentElement,{childList:true,subtree:true});
+}catch(e){}
+})();
+</script>
 </body>
 </html>
