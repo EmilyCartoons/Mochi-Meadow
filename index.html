@@ -511,6 +511,20 @@ section[data-mm-aria="Achievement patches"] img.opacity-35{opacity:.55!important
 section[data-mm-aria="Achievement patches"] img.absolute{right:0!important;bottom:0!important;width:20px;height:20px}
 /* Twist square reads clearly: marker behind, mochi on top (intended) */
 .mm-twist-sprite{opacity:.9}
+/* ===== Last minor visual fixes (Dec 15) ===== */
+/* 1 EN/Settings: own opaque header strip across the top; scrolled cards
+   pass underneath the strip, never under the pills themselves */
+.mm-ui{position:fixed!important;top:0!important;left:0;right:0;inset-inline:0;height:60px;display:flex;align-items:center;justify-content:flex-end;padding:6px max(env(safe-area-inset-right,0px),8px) 6px 8px;box-sizing:border-box;background:linear-gradient(#a9cc8e,#b9d6a4);border-bottom:2px solid rgba(122,74,36,.35);box-shadow:0 2px 8px rgba(61,42,22,.18)}
+.mm-bar{align-items:center}
+.mm-panel{top:64px!important;inset-inline-end:8px!important}
+/* 2 Selection wreath/ring behind the mochi, slightly inset to the cell
+   edge, so it never covers the number (selected, hint, or dragging) */
+[role="gridcell"]>img.z-10,[role="gridcell"]>img.z-20{z-index:1!important;transform:scale(.94)}
+[role="gridcell"]>div.relative{z-index:12!important}
+[role="gridcell"] .stitched-tag{z-index:40!important}
+/* 3 Mochi 8 (and >4096): number badge bigger, opaque, clear of the scarf,
+   sitting over the belly so the value reads fully */
+[role="gridcell"] span.stitched-tag.absolute:not(.-top-1){bottom:3%!important;font-size:13px!important;padding:2px 8px!important;background:#fff6df!important;border:2px solid #7a4a24!important;color:#3d2a16!important;box-shadow:0 1px 3px rgba(61,42,22,.4)}
 </style>
 </head>
   <body>
