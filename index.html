@@ -452,6 +452,18 @@ html.mm-bigtap .win-actions>.labeled-btn,html.mm-bigtap [role="dialog"] .labeled
 @media (max-width:380px) and (orientation:portrait){
   .win-actions>.labeled-btn,[role="dialog"] .labeled-btn,[role="alertdialog"] .labeled-btn{flex-basis:44%;min-height:76px}
 }
+/* ===== Block sprites fill their full square(s) (Dec 15) =====
+   Cake (1x2), puddle (2x1), rock, teapot and big sleeping mochi (2x2)
+   stretch edge to edge of their footprint, not small in the middle.
+   Twist flower/basket fills the whole square behind the mochi, so the
+   mochi and its number stay fully visible on top. */
+span:has(>.mm-block-sprite),span:has(>.mm-sleepy){overflow:hidden!important;padding:0!important}
+.mm-block-sprite{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+.mm-sleepy,.mm-sleepy-face{width:100%!important;height:100%!important}
+.mm-sleepy-sprite{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+span:has(>.mm-twist-sprite){align-items:center!important;justify-content:center!important;padding:0!important;overflow:hidden}
+.mm-twist-sprite{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important}
+
 </style>
 </head>
   <body>
