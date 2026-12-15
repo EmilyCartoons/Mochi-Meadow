@@ -575,6 +575,48 @@ html.mm-large .labeled-btn{min-height:72px}
   .controls-with-banner .compact-banner{margin-bottom:2px;padding:10px}
   .controls-with-banner .compact-banner button{min-height:64px}
 }
+/* ===== Phone: bigger blanket, smaller buttons below, less text above =====
+   User Dec 15: blanket as big as possible on phone; buttons below smaller;
+   explanations belong in how-to, essentials only above the board.
+   Above: slimmer header strip + arch, status trimmed to the live line +
+   stars/score line (twist explanation line hidden on phone; twist progress
+   still announced in messages, full explanation in how-to).
+   Below: basket helpers compact, menu signs back to ONE row.
+   All tap targets stay >=44px, labels >=12.5px and wrap whole.
+   Large-text / bigger-taps settings keep their roomier layout. */
+@media (max-width:640px) and (orientation:portrait){
+  .mm-ui{height:52px;padding-block:4px}
+  .mm-sign{min-height:44px;padding:6px 12px}
+  .mm-panel{top:56px!important}
+  div:has(> .arch-row){padding-top:52px!important;padding-inline:2px}
+  .arch-row{height:68px!important;margin-bottom:4px!important}
+  .arch-row .anim-sign-sway{padding-top:5px!important}
+  .pass-sign{height:42px;min-width:150px;padding:0 12px;gap:8px}
+  .pass-sign-word{font-size:17px!important}
+  .pass-sign-number{font-size:30px}
+  .arch-row .stitched-tag{font-size:12.5px;padding:3px 8px}
+  .status-sign{padding:4px 10px!important;margin:0 auto 4px!important}
+  .status-sign p{font-size:13px!important;line-height:1.25}
+  .status-sign p:nth-child(3){display:none}
+  div[style*="container-type: size"]{padding-block:2px}
+  .basket-cluster img{width:40px!important;height:40px!important}
+  .labeled-btn-compact{min-height:48px;padding:8px 3px 4px!important;gap:1px}
+  .labeled-btn-compact>img{width:21px;height:21px}
+  .labeled-btn-compact>span{font-size:13px!important;line-height:1.1}
+  .signs-row{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px;margin-top:6px!important}
+  .signs-row:has(>button:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .signs-row:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .signs-row>button{min-height:48px;padding:6px 2px 4px!important}
+  .signs-row>button>img{width:20px;height:20px}
+  .signs-row>button>span{font-size:12.5px!important;line-height:1.1;overflow-wrap:break-word}
+  html.mm-large .signs-row,html.mm-bigtap .signs-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html.mm-large .signs-row>button,html.mm-bigtap .signs-row>button{min-height:60px}
+  html.mm-large .signs-row>button>span{font-size:16px!important}
+  html.mm-large .labeled-btn-compact{min-height:72px}
+  html.mm-bigtap .labeled-btn-compact{min-height:70px}
+  html.mm-large .status-sign p{font-size:16px!important}
+  html.mm-large .status-sign p:nth-child(3){display:block}
+}
 </style>
 </head>
   <body>
