@@ -326,6 +326,44 @@ html.mm-contrast [role="gridcell"]{box-shadow:inset 0 0 0 2px rgba(20,12,4,.55)}
 html.mm-contrast .mm-celebrate-badge{background:#fffdf4;border-color:#140c04;color:#0b3d20}
 html.mm-contrast .labeled-btn>span{color:#140c04}
 html.mm-contrast .wood-sign .labeled-btn>span,html.mm-contrast button.wood-sign>span{color:#ffffff}
+
+/* ===== Portrait-first phone layout (Dec 15): board fills the width,
+   controls stacked below, no landscape needed ===== */
+/* Board wrapper: use the whole board area, not 97% of it */
+div[style*="container-type: size"]>div{width:min(100cqw,calc(100cqh - 4px),780px)!important}
+@media (max-width:640px) and (orientation:portrait){
+  main{padding-top:6px!important}
+  div:has(> .arch-row){padding-top:2px!important}
+  .arch-row{height:clamp(74px,10.5dvh,98px)!important}
+  .status-sign{padding:4px 8px!important;margin-bottom:2px!important}
+  .labeled-btn{padding:5px 4px 6px;gap:2px}
+  .labeled-btn:not(.labeled-btn-compact){min-height:70px}
+  .labeled-btn:not(.labeled-btn-compact)>img{width:32px;height:32px}
+  .labeled-btn-compact{min-height:58px}
+  .labeled-btn-compact>img{width:24px;height:24px}
+  html.mm-bigtap .labeled-btn:not(.labeled-btn-compact){min-height:84px}
+  html.mm-bigtap .labeled-btn-compact{min-height:70px}
+}
+/* Phone landscape: short screen, so header/status shrink and the
+   board gets the height instead */
+@media (orientation:landscape) and (max-height:500px){
+  main{padding-top:4px!important}
+  div:has(> .arch-row){padding-top:2px!important}
+  .arch-row{height:clamp(52px,15dvh,72px)!important}
+  .status-sign{padding:3px 8px!important;margin-bottom:2px!important}
+  .labeled-btn:not(.labeled-btn-compact){min-height:62px}
+  .labeled-btn:not(.labeled-btn-compact)>img{width:28px;height:28px}
+  .labeled-btn-compact{min-height:54px}
+  .labeled-btn-compact>img{width:22px;height:22px}
+}
+
+/* Tablet portrait: same wasted top padding removed, board fills width */
+@media (min-width:641px) and (max-width:900px) and (orientation:portrait){
+  main{padding-top:6px!important}
+  div:has(> .arch-row){padding-top:2px!important}
+  .arch-row{height:clamp(88px,11dvh,116px)!important}
+  .status-sign{padding:4px 8px!important;margin-bottom:2px!important}
+}
 </style>
 </head>
   <body>
